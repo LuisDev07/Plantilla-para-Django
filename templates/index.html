@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Creamos una description para tu página web" />
+    <meta name="author" content="Colocamos el author aquí" />
+    <meta name="robots" content="index, follow" />
+    <link rel="shortcut icon" href="{% static 'img/favion.ico' %}" type="image/x-icon" />
+    <meta name="theme-color" content="#000000" />
+
+    <title>{% block title %}Principal django{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+    <script src="{% static 'js/index.js' %}" defer></script>
+</head>
+
+<body>
+
+    <div class="body-contem">
+
+        <header>
+            <div class="header-contem">
+                <div class="titulo-logo">
+                    <h1>titulo de tu logo</h1>
+                </div>
+                <button class="abrir-menu" id="abrir">☰</button>
+                <nav class="nav" id="nav">
+                    <button class="cerrar-menu" id="cerrar">✖</button>
+                    <ul class="nav-list">
+                        <li><a href="#">inicio</a></li>
+                        <li><a href="">perfil</a></li>
+                        <li><a href="">contacto</a></li>
+                        <li><a href="">sobre nosotros</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <div class="main-contem">
+                {% block content %}
+
+                <h1>pagina principal</h1>
+
+
+
+                <a href="{% url 'home' %}"> ir al siguiente pagina</a>
+                {% endblock %}
+
+            </div>
+        </main>
+        <footer>
+
+            <div class="footer-contem">
+                <p>&copy; 2021 - 2022 - Todos los derechos reservados</p>
+            </div>
+        </footer>
+
+
+    </div>
+
+</body>
+
+</html>
